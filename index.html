@@ -221,7 +221,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <main class="app">
   <h1>ライティング練習</h1>
   <div class="intro">
-    <p>お題に沿って、制限時間内にできるだけ多くの英語を書きます。書き始めるとタイマーが動き出します。<br><b>最終目標：</b>8〜12 WPM（1分あたり8〜12語）</p>
+    <p>お題に沿って、制限時間内にできるだけ多くの英語を書きます。書き始めるとタイマーが動き出します。<br><b>最終目標：</b>8〜12 WPM（1分あたり8〜12語）<br><b>教科書（Power-Up ④ メールで近況報告をしよう）を見ながら書いてOKです。</b>教科書のメールのように、あいさつ → 出来事 → 感想・意見 → むすび の順で書こう。</p>
     <p><b>画面離脱の記録：</b>書いている間にタブを切り替える、別のアプリに移る、ウィンドウを切り替えると、1回として数えて記録します。タイマーは止まりません。</p>
   </div>
 
@@ -400,46 +400,48 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   var CONFIG = {
     showSettings:false,   // true にすると、レベル・制限時間・目標語数・消せないモード・自分のお題の枠を表示
     lockPrompt:true,      // true の間は、生徒がお題を変更できない
-    label:"課題3",        // 提出用コードに入る課題名（先生用の集計ページに表示）
-    prompt:{en:"Which do you like better, dogs or cats?", ja:"犬と猫、どちらが好き？"},   // お題
+    label:"課題4",        // 提出用コードに入る課題名（先生用の集計ページに表示）
+    prompt:{en:"Write an email to your teacher.", ja:"先生に、最近の出来事などを伝えるメールを書こう"},   // お題
     minutes:5,            // 制限時間（分）
     noDelete:false,       // true にすると消せないモード
     targets:[30, 50, 70], // 生徒が選べる目標語数
     hintDelay:60,         // 書ける状態になってから、ヒント欄が出るまでの秒数（0 にすると、最初から表示）
     hints:{               // お題ごとのヒント。段階的に表示（質問 → 単語 → 文の型 → 日本語訳）。使った段階は提出用コードに記録されます。空にするとヒント欄は出ません
-      questions:["犬と猫、どちらが好きですか？","どうして、そちらが好きなのですか？（かわいい、かしこい、…）","その動物と、いっしょに何をしたいですか？","ペットを飼っていますか？ これから飼いたいですか？"],
-      words:[["dogs","犬"],["cats","猫"],["better","〜のほうが"],["because","〜なので"],["cute","かわいい"],["smart","かしこい"],["friendly","人なつっこい"],["quiet","静かな"],["play","遊ぶ"],["walk","散歩する"],["have","飼う・持っている"],["than","〜より"]],
-      patterns:[["I like ___ better than ___.","私は ＿＿＿ のほうが ＿＿＿ より好きです。"],["I like them because they are ___.","＿＿＿ なので、私はそれらが好きです。"],["Dogs are ___, but cats are ___.","犬は ＿＿＿ ですが、猫は ＿＿＿ です。"],["I can ___ with them.","私は、それらと ＿＿＿ ことができます。"],["I want to have ___ someday.","私はいつか、＿＿＿ を飼いたいです。"]]
+      questions:["先生に、どんな出来事を伝えたいですか？","いつ、どこで、だれと、何をしましたか？","そのとき、どう感じましたか？（楽しかった、疲れた、…）","最後に、先生に伝えたいひとことは？（教科書のメールのむすびも見てみよう）"],
+      words:[["recently","最近"],["yesterday","昨日"],["last weekend","先週末"],["went","行った"],["played","遊んだ"],["made","作った"],["saw","見た"],["ate","食べた"],["relaxed","くつろいだ"],["fun","楽しい"],["tired","疲れた"],["birthday party","誕生日会"]],
+      patterns:[["Hi, Ms. Teranishi. How are you?","こんにちは、寺西先生。お元気ですか？"],["I went to ___ last weekend.","私は先週末、＿＿＿ に行きました。"],["I ___ with my family.","私は家族と ＿＿＿ ました。"],["It was ___.","それは ＿＿＿ でした。"],["I think you'll like it too.","先生もきっと気に入ると思います。"]]
     },
     support:{             // 先生が操作して出す「選んで文をつくる」。1文ずつ出ます。{0} の部分を選び、できた英文を生徒が自分で手入力します
-      title:"選んで、英文を書こう",
+      title:"選んで、メールの英文を書こう",
       frames:[
-        {label:"① どちらが好き？", dict:"better", en:"I like {0}.", ja:"私は{0}好きです。", gloss:["私は","好きだ",null],
-         choices:[["dogs better than cats","犬のほうが猫より"],["cats better than dogs","猫のほうが犬より"]]},
-        {label:"② どうして好き？", dict:"trait", en:"I like them because they are {0}.", ja:"{0}ので、私はそれらが好きです。", gloss:["私は","好きだ","それらを","〜なので","それらは","〜だ",null],
-         choices:[["cute","かわいい"],["smart","かしこい"],["friendly","人なつっこい"],["quiet","静かな"]]},
-        {label:"③ いっしょに何ができる？", dict:"play", en:"I can {0} with them.", ja:"私は、それらと{0}ことができます。", gloss:["私は","〜できる",null,"〜と","それら"],
-         choices:[["play","遊ぶ"],["walk","散歩する"],["run","走る"],["sleep","寝る"]]},
-        {label:"④ ペットを飼っている？", dict:"have", en:"I {0}.", ja:"私は{0}。", gloss:["私は",null],
-         choices:[["have a dog","犬を飼っています"],["have a cat","猫を飼っています"],["have a dog and a cat","犬と猫を飼っています"],["don't have a pet","ペットを飼っていません"]]},
-        {label:"⑤ いつか飼いたい？", dict:"future", en:"I want to have {0} someday.", ja:"私はいつか、{0}を飼いたいです。", gloss:["私は","〜したい","〜すること","飼う",null,"いつか"],
-         choices:[["a dog","犬"],["a cat","猫"],["a puppy","子犬"],["a kitten","子猫"]]}
+        {label:"① あいさつ", dict:"greet", en:"Hi, {0}. How are you?", ja:"こんにちは、{0}。お元気ですか？", gloss:["こんにちは",null,"どのように","〜です","あなた"],
+         choices:[["Ms. Teranishi","寺西先生"]]},
+        {label:"② 出来事は？", dict:"event", en:"I {0}.", ja:"私は{0}。", gloss:["私は",null],
+         choices:[["went to the zoo last weekend","先週末、動物園に行きました"],["went shopping yesterday","昨日、買い物に行きました"],["had a birthday party for my friend","友達の誕生日会をしました"],["relaxed at home","家でゆっくりしました"]]},
+        {label:"③ そこで何をした？", dict:"doing", en:"I {0}.", ja:"私は{0}。", gloss:["私は",null],
+         choices:[["played with my friends","友達と遊びました"],["ate a lot of food","たくさん食べました"],["took many pictures","たくさん写真をとりました"],["saw many animals","たくさんの動物を見ました"]]},
+        {label:"④ どうだった？", dict:"feel", en:"It was {0}.", ja:"それは{0}。", gloss:["それは","〜だった",null],
+         choices:[["fun","楽しかった"],["great","すばらしかった"],["exciting","わくわくした"],["tiring","つかれた"]]},
+        {label:"⑤ 感想・意見", dict:"opinion", en:"I think {0}.", ja:"私は、{0}と思います。", gloss:["私は","思う",null],
+         choices:[["you will like it too","先生もそれを気に入る"],["it was a good day","いい一日だった"],["it was a nice memory","いい思い出になった"],["I will go there again","またそこに行く"]]},
+        {label:"⑥ むすび", dict:"close", en:"{0}", ja:"{0}", gloss:[null],
+         choices:[["Bye,","じゃあね、"],["See you soon,","また近いうちに、"],["See you,","またね、"],["Thank you for reading,","読んでくれてありがとう、"]]}
       ],
       // 「その他」で、生徒が日本語を入れたときの辞書。書き方：「日本語|英語|ほかの書き方（,でつなぐ）」。ここにない言葉は「辞書にありません」と出て、提出用コードに記録されます
       dict:{
-        better:["犬のほうが猫より|dogs better than cats|犬のほうが好き,犬が好き","猫のほうが犬より|cats better than dogs|猫のほうが好き,猫が好き","うさぎのほうが猫より|rabbits better than cats","うさぎのほうが犬より|rabbits better than dogs","犬のほうがうさぎより|dogs better than rabbits","猫のほうがうさぎより|cats better than rabbits","犬のほうが鳥より|dogs better than birds","猫のほうが鳥より|cats better than birds"],
-        animal:["犬|dogs|いぬ,イヌ","猫|cats|ねこ,ネコ","うさぎ|rabbits|ウサギ","鳥|birds|とり","ハムスター|hamsters","魚|fish|さかな","馬|horses|うま","パンダ|pandas","ライオン|lions","ゾウ|elephants|象,ぞう","サル|monkeys|猿,さる","クマ|bears|熊,くま","キリン|giraffes","ペンギン|penguins","イルカ|dolphins","カメ|turtles|亀,かめ","トラ|tigers|虎,とら","ブタ|pigs|豚,ぶた","ヘビ|snakes|蛇,へび","カエル|frogs|かえる","リス|squirrels|りす"],
-        trait:["かわいい|cute|可愛い","かしこい|smart|賢い","人なつっこい|friendly|フレンドリーな,フレンドリー,人懐っこい","静かな|quiet|しずかな,静か","きれいな|clean|綺麗な,清潔な","やわらかい|soft|柔らかい","ふわふわな|fluffy|ふわふわ","おもしろい|funny|面白い","かっこいい|cool|カッコいい,格好いい","やさしい|kind|優しい","忠実な|loyal|ちゅうじつな","強い|strong|つよい","速い|fast|はやい,早い","おだやかな|gentle|穏やかな,おだやか","元気な|active|げんきな,活発な,かっぱつな","遊び好きな|playful|あそびずきな","勇敢な|brave|ゆうかんな","かわいらしい|lovely|愛らしい","自由な|free|じゆうな","自立した|independent|じりつした","大きい|big|おおきい","小さい|small|ちいさい"],
-        play:["遊ぶ|play|あそぶ","散歩する|walk|さんぽする,散歩,さんぽ","走る|run|はしる","寝る|sleep|ねる","くつろぐ|relax|リラックスする,リラックス","食べる|eat|たべる","泳ぐ|swim|およぐ","勉強する|study|べんきょうする","話す|talk|はなす,しゃべる","歌う|sing|うたう","踊る|dance|おどる","写真をとる|take pictures|写真を撮る,しゃしんをとる","ボール遊びをする|play catch|キャッチボールをする,キャッチボール","ハイキングに行く|go hiking|ハイキング"],
-        have:["犬を飼っています|have a dog|犬を飼っている,犬を飼ってる,いぬをかっている,犬がいる","猫を飼っています|have a cat|猫を飼っている,猫を飼ってる,ねこをかっている,猫がいる","犬と猫を飼っています|have a dog and a cat|犬と猫を飼っている,犬と猫を飼ってる,犬も猫も飼っている","犬を2匹飼っています|have two dogs|犬を2匹飼っている,犬2匹","猫を2匹飼っています|have two cats|猫を2匹飼っている,猫2匹","うさぎを飼っています|have a rabbit|うさぎを飼っている,ウサギを飼っている","ハムスターを飼っています|have a hamster|ハムスターを飼っている","鳥を飼っています|have a bird|鳥を飼っている,とりをかっている","魚を飼っています|have fish|魚を飼っている,さかなをかっている","カメを飼っています|have a turtle|カメを飼っている,亀を飼っている","ペットを飼っていません|don't have a pet|ペットはいません,飼っていない,飼っていません,ペットがいない"],
-        future:["犬|a dog|いぬ","猫|a cat|ねこ","子犬|a puppy|こいぬ,仔犬","子猫|a kitten|こねこ,仔猫","大きい犬|a big dog|おおきい犬","小さい犬|a small dog|ちいさい犬,小型犬","大きい猫|a big cat","小さい猫|a small cat","犬と猫|a dog and a cat","うさぎ|a rabbit|ウサギ","ハムスター|a hamster","鳥|a bird|とり","魚|fish|さかな","カメ|a turtle|亀,かめ","馬|a horse|うま","犬2匹|two dogs","猫2匹|two cats","ペット|a pet"]
+        greet:["寺西先生|Ms. Teranishi|寺西,てらにし先生,テラニシ先生,先生"],
+        event:["動物園に行きました|went to the zoo|動物園に行った","水族館に行きました|went to the aquarium|水族館に行った","公園に行きました|went to the park|公園に行った","買い物に行きました|went shopping|買い物に行った","海に行きました|went to the beach|海に行った","旅行に行きました|went on a trip|旅行に行った","祭りに行きました|went to a festival|お祭りに行った,祭りへ行った","友達の家に行きました|went to my friend's house|友達の家に行った","映画を見ました|watched a movie|映画を見た","試合をしました|had a game|試合をした","試合に出ました|played in a game|試合に出た","誕生日会をしました|had a birthday party|誕生日会をした,誕生日パーティーをした","料理をしました|cooked dinner|料理をした","ケーキを作りました|made a cake|ケーキを作った","家でゆっくりしました|relaxed at home|家でゆっくりした,家でくつろいだ","宿題をしました|did my homework|宿題をした","勉強しました|studied|勉強した","テストがありました|had a test|テストがあった","花火を見ました|saw fireworks|花火を見た","スキーに行きました|went skiing|スキーに行った","部活に行きました|went to club practice|部活に行った,部活があった,部活","テニスをしました|played tennis|テニスをした,テニス","サッカーをしました|played soccer|サッカーをした,サッカー","バスケットボールをしました|played basketball|バスケをした,バスケットボールをした,バスケ","野球をしました|played baseball|野球をした,野球","卓球をしました|played table tennis|卓球をした,卓球","バドミントンをしました|played badminton|バドミントンをした,バドミントン","塾に行きました|went to cram school|塾に行った,塾","友達に会いました|met my friends|友達に会った","祖父母の家に行きました|visited my grandparents|祖父母の家に行った,おじいちゃんの家に行った","キャンプに行きました|went camping|キャンプに行った,キャンプ","釣りに行きました|went fishing|釣りに行った,釣り","バーベキューをしました|had a barbecue|バーベキューをした,バーベキュー","電車に乗りました|took a train|電車に乗った","体育祭がありました|had a sports day|体育祭があった,体育祭","文化祭がありました|had a school festival|文化祭があった,文化祭","遠足に行きました|went on a school trip|遠足に行った,遠足","コンサートに行きました|went to a concert|コンサートに行った,コンサート","図書館に行きました|went to the library|図書館に行った,図書館","ゲームをしました|played video games|ゲームをした,ゲーム"],
+        doing:["友達と遊びました|played with my friends|友達と遊んだ","家族と遊びました|played with my family|家族と遊んだ","たくさん食べました|ate a lot of food|たくさん食べた","おいしいものを食べました|ate delicious food|おいしいものを食べた","たくさん写真をとりました|took many pictures|たくさん写真を撮りました,たくさん写真を撮った","たくさんの動物を見ました|saw many animals|たくさんの動物を見た","歌を歌いました|sang songs|歌を歌った","ゲームをしました|played games|ゲームをした","走りました|ran|走った","泳ぎました|swam|泳いだ","買い物をしました|bought some things|買い物をした","新しい靴を買いました|bought new shoes|新しい靴を買った","映画を見ました|watched a movie|映画を見た","本を読みました|read a book|本を読んだ","ケーキを作りました|made a cake|ケーキを作った","手伝いました|helped my mother|母を手伝った"],
+        feel:["楽しかった|fun|たのしかった,楽しい","すばらしかった|great|素晴らしかった,すばらしい","わくわくした|exciting|ワクワクした,わくわくする","つかれた|tiring|疲れた,疲れる","おもしろかった|interesting|面白かった,おもしろい","おいしかった|delicious|美味しかった,おいしい","うれしかった|happy|嬉しかった,うれしい","かなしかった|sad|悲しかった,かなしい","つまらなかった|boring|つまらない","むずかしかった|difficult|難しかった,むずかしい","かんたんだった|easy|簡単だった,簡単","いそがしかった|busy|忙しかった,いそがしい","きれいだった|beautiful|綺麗だった,きれい","かわいかった|cute|可愛かった,かわいい","特別だった|special|とくべつだった"],
+        opinion:["先生もそれを気に入る|you will like it too|先生も好きだと思う,あなたも好きだ","いい一日だった|it was a good day|いい日だった","いい思い出になった|it was a nice memory|いい思い出","またそこに行く|I will go there again|また行きたい,また行く","とても楽しかった|I had a lot of fun|楽しかった","もっと上手になりたい|I want to be better|うまくなりたい","先生にも見せたい|I want to show you|見せたい","先生と行きたい|I want to go with you"],
+        close:["じゃあね、|Bye,|バイバイ,さようなら","また近いうちに、|See you soon,|また今度,またすぐに","またね、|See you,|また","読んでくれてありがとう、|Thank you for reading,|ありがとう,ありがとうございました","お返事待っています、|Please write back,|返事を待っています","お元気で、|Take care,|元気でね"]
       },
       // 英単語の上に出す、カタカナの読み方（目安）。ここにない単語は、読み方なしで表示されます
-      read:{my:"マイ",favorite:"フェイバリット",food:"フード",is:"イズ",i:"アイ",like:"ライク",it:"イット",because:"ビコーズ",often:"オーフン",eat:"イート",with:"ウィズ",want:"ウォント",to:"トゥ",again:"アゲイン",ramen:"ラーメン",sushi:"スーシ",curry:"カリー",pizza:"ピーツァ",fried:"フライド",chicken:"チキン",delicious:"デリシャス",sweet:"スウィート",spicy:"スパイシー",hot:"ホット",family:"ファミリー",friends:"フレンズ",mother:"マザー",brother:"ブラザー",every:"エヴリ",day:"デイ",on:"オン",weekends:"ウィークエンズ",weekend:"ウィークエンド",after:"アフター",school:"スクール",at:"アット",home:"ホーム",tomorrow:"トゥモロー",next:"ネクスト",week:"ウィーク",someday:"サムデイ",cold:"コールド",udon:"ウードン",soba:"ソーバ",spaghetti:"スパゲッティ",and:"アンド",rice:"ライス",hamburgers:"ハンバーガーズ",hamburger:"ハンバーガー",steak:"ステイク",sashimi:"サシミ",tempura:"テンプーラ",okonomiyaki:"オコノミヤキ",takoyaki:"タコヤキ",yakisoba:"ヤキソバ",dumplings:"ダンプリングズ",french:"フレンチ",fries:"フライズ",grilled:"グリルド",meat:"ミート",yakitori:"ヤキトリ","shabu-shabu":"シャブシャブ",sukiyaki:"スキヤキ",pot:"ポット",balls:"ボールズ",bread:"ブレッド",sandwiches:"サンドウィッチズ",dogs:"ドッグズ",rolled:"ロールド",omelet:"オムレツ",natto:"ナットー",miso:"ミソ",soup:"スープ",pork:"ポーク",cutlet:"カトレット",beef:"ビーフ",bowl:"ボウル",egg:"エッグ",stew:"スチュー",potato:"ポテイト",salad:"サラダ",gratin:"グラタン",croquettes:"クロケッツ",spring:"スプリング",rolls:"ロールズ",mapo:"マーボー",tofu:"トウフ",sour:"サワー",shrimp:"シュリンプ",fish:"フィッシュ",vegetables:"ヴェジタブルズ",fruit:"フルーツ",apples:"アップルズ",strawberries:"ストロベリーズ",bananas:"バナナズ",mandarin:"マンダリン",oranges:"オレンジズ",grapes:"グレイプス",peaches:"ピーチズ",watermelon:"ウォーターメロン",cake:"ケイク",ice:"アイス",cream:"クリーム",chocolate:"チョコレット",cookies:"クッキーズ",pudding:"プディング",doughnuts:"ドーナツ",pancakes:"パンケイクス",chips:"チップス",crackers:"クラッカーズ",dango:"ダンゴ",daifuku:"ダイフク",taiyaki:"タイヤキ",shaved:"シェイヴド",parfaits:"パーフェイズ",tacos:"タコス",lasagna:"ラザーニャ",risotto:"リゾット",bibimbap:"ビビンバ",kimchi:"キムチ",noodles:"ヌードルズ",dandan:"ダンダン",soft:"ソフト",hard:"ハード",crispy:"クリスピー",chewy:"チューイー",juicy:"ジューシー",warm:"ウォーム",rich:"リッチ",light:"ライト",fresh:"フレッシュ",healthy:"ヘルシー",cheap:"チープ",special:"スペシャル",popular:"ポピュラー",fluffy:"フラッフィー",creamy:"クリーミー",great:"グレイト",very:"ヴェリー",salty:"ソルティー",bitter:"ビター",father:"ファーザー",older:"オウルダー",little:"リトル",sister:"シスター",brothers:"ブラザーズ",sisters:"シスターズ",grandfather:"グランドファーザー",grandmother:"グランドマザー",grandparents:"グランドペアレンツ",parents:"ペアレンツ",dog:"ドッグ",teacher:"ティーチャー",classmates:"クラスメイツ",teammates:"チームメイツ",cousin:"カズン",uncle:"アンクル",aunt:"アント",sundays:"サンデイズ",in:"イン",summer:"サマー",the:"ザ",morning:"モーニング",night:"ナイト",this:"ディス",month:"マンス",year:"イヤー",tonight:"トゥナイト",a:"ア",active:"アクティブ",are:"アー",bears:"ベアーズ",better:"ベター",big:"ビッグ",bird:"バード",birds:"バーズ",brave:"ブレイブ",but:"バット",can:"キャン",cat:"キャット",catch:"キャッチ",cats:"キャッツ",clean:"クリーン",cool:"クール",cute:"キュート",dance:"ダンス",dolphins:"ドルフィンズ","don't":"ドント",elephants:"エレファンツ",fast:"ファスト",free:"フリー",friendly:"フレンドリー",frogs:"フロッグズ",funny:"ファニー",gentle:"ジェントル",giraffes:"ジラフス",go:"ゴー",hamster:"ハムスター",hamsters:"ハムスターズ",have:"ハブ",hiking:"ハイキング",horse:"ホース",horses:"ホーセズ",independent:"インディペンデント",kind:"カインド",kitten:"キトゥン",lions:"ライオンズ",lovely:"ラブリー",loyal:"ロイヤル",monkeys:"モンキーズ",pandas:"パンダズ",than:"ザン",penguins:"ペンギンズ",pet:"ペット",pictures:"ピクチャーズ",pigs:"ピッグズ",play:"プレイ",playful:"プレイフル",puppy:"パピー",quiet:"クワイエット",rabbit:"ラビット",rabbits:"ラビッツ",relax:"リラックス",run:"ラン",sing:"シング",sleep:"スリープ",small:"スモール",smart:"スマート",snakes:"スネイクス",squirrels:"スクワラルズ",strong:"ストロング",study:"スタディ",swim:"スウィム",take:"テイク",talk:"トーク",them:"ゼム",they:"ゼイ",tigers:"タイガーズ",turtle:"タートル",turtles:"タートルズ",two:"トゥー",walk:"ウォーク"}
+      read:{my:"マイ",favorite:"フェイバリット",food:"フード",is:"イズ",i:"アイ",like:"ライク",it:"イット",because:"ビコーズ",often:"オーフン",eat:"イート",with:"ウィズ",want:"ウォント",to:"トゥー",again:"アゲイン",ramen:"ラーメン",sushi:"スーシ",curry:"カリー",pizza:"ピーツァ",fried:"フライド",chicken:"チキン",delicious:"デリシャス",sweet:"スウィート",spicy:"スパイシー",hot:"ホット",family:"ファミリー",friends:"フレンズ",mother:"マザー",brother:"ブラザー",every:"エヴリ",day:"デイ",on:"オン",weekends:"ウィークエンズ",weekend:"ウィークエンド",after:"アフター",school:"スクール",at:"アット",home:"ホーム",tomorrow:"トゥモロー",next:"ネクスト",week:"ウィーク",someday:"サムデイ",cold:"コールド",udon:"ウードン",soba:"ソーバ",spaghetti:"スパゲッティ",and:"アンド",rice:"ライス",hamburgers:"ハンバーガーズ",hamburger:"ハンバーガー",steak:"ステイク",sashimi:"サシミ",tempura:"テンプーラ",okonomiyaki:"オコノミヤキ",takoyaki:"タコヤキ",yakisoba:"ヤキソバ",dumplings:"ダンプリングズ",french:"フレンチ",fries:"フライズ",grilled:"グリルド",meat:"ミート",yakitori:"ヤキトリ","shabu-shabu":"シャブシャブ",sukiyaki:"スキヤキ",pot:"ポット",balls:"ボールズ",bread:"ブレッド",sandwiches:"サンドウィッチズ",dogs:"ドッグズ",rolled:"ロールド",omelet:"オムレツ",natto:"ナットー",miso:"ミソ",soup:"スープ",pork:"ポーク",cutlet:"カトレット",beef:"ビーフ",bowl:"ボウル",egg:"エッグ",stew:"スチュー",potato:"ポテイト",salad:"サラダ",gratin:"グラタン",croquettes:"クロケッツ",spring:"スプリング",rolls:"ロールズ",mapo:"マーボー",tofu:"トウフ",sour:"サワー",shrimp:"シュリンプ",fish:"フィッシュ",vegetables:"ヴェジタブルズ",fruit:"フルーツ",apples:"アップルズ",strawberries:"ストロベリーズ",bananas:"バナナズ",mandarin:"マンダリン",oranges:"オレンジズ",grapes:"グレイプス",peaches:"ピーチズ",watermelon:"ウォーターメロン",cake:"ケイク",ice:"アイス",cream:"クリーム",chocolate:"チョコレット",cookies:"クッキーズ",pudding:"プディング",doughnuts:"ドーナツ",pancakes:"パンケイクス",chips:"チップス",crackers:"クラッカーズ",dango:"ダンゴ",daifuku:"ダイフク",taiyaki:"タイヤキ",shaved:"シェイヴド",parfaits:"パーフェイズ",tacos:"タコス",lasagna:"ラザーニャ",risotto:"リゾット",bibimbap:"ビビンバ",kimchi:"キムチ",noodles:"ヌードルズ",dandan:"ダンダン",soft:"ソフト",hard:"ハード",crispy:"クリスピー",chewy:"チューイー",juicy:"ジューシー",warm:"ウォーム",rich:"リッチ",light:"ライト",fresh:"フレッシュ",healthy:"ヘルシー",cheap:"チープ",special:"スペシャル",popular:"ポピュラー",fluffy:"フラッフィー",creamy:"クリーミー",great:"グレイト",very:"ヴェリー",salty:"ソルティー",bitter:"ビター",father:"ファーザー",older:"オウルダー",little:"リトル",sister:"シスター",brothers:"ブラザーズ",sisters:"シスターズ",grandfather:"グランドファーザー",grandmother:"グランドマザー",grandparents:"グランドペアレンツ",parents:"ペアレンツ",dog:"ドッグ",teacher:"ティーチャー",classmates:"クラスメイツ",teammates:"チームメイツ",cousin:"カズン",uncle:"アンクル",aunt:"アント",sundays:"サンデイズ",in:"イン",summer:"サマー",the:"ザ",morning:"モーニング",night:"ナイト",this:"ディス",month:"マンス",year:"イヤー",tonight:"トゥナイト",a:"ア",active:"アクティブ",are:"アー",bears:"ベアーズ",better:"ベター",big:"ビッグ",bird:"バード",birds:"バーズ",brave:"ブレイブ",but:"バット",can:"キャン",cat:"キャット",catch:"キャッチ",cats:"キャッツ",clean:"クリーン",cool:"クール",cute:"キュート",dance:"ダンス",dolphins:"ドルフィンズ","don't":"ドント",elephants:"エレファンツ",fast:"ファスト",free:"フリー",friendly:"フレンドリー",frogs:"フロッグズ",funny:"ファニー",gentle:"ジェントル",giraffes:"ジラフス",go:"ゴー",hamster:"ハムスター",hamsters:"ハムスターズ",have:"ハブ",hiking:"ハイキング",horse:"ホース",horses:"ホーセズ",independent:"インディペンデント",kind:"カインド",kitten:"キトゥン",lions:"ライオンズ",lovely:"ラブリー",loyal:"ロイヤル",monkeys:"モンキーズ",pandas:"パンダズ",than:"ザン",penguins:"ペンギンズ",pet:"ペット",pictures:"ピクチャーズ",pigs:"ピッグズ",play:"プレイ",playful:"プレイフル",puppy:"パピー",quiet:"クワイエット",rabbit:"ラビット",rabbits:"ラビッツ",relax:"リラックス",run:"ラン",sing:"シング",sleep:"スリープ",small:"スモール",smart:"スマート",snakes:"スネイクス",squirrels:"スクワラルズ",strong:"ストロング",study:"スタディ",swim:"スウィム",take:"テイク",talk:"トーク",them:"ゼム",they:"ゼイ",tigers:"タイガーズ",turtle:"タートル",turtles:"タートルズ",two:"トゥー",walk:"ウォーク",recently:"リーセントリー",yesterday:"イェスタデイ",last:"ラスト",went:"ウェント",played:"プレイド",made:"メイド",saw:"ソー",ate:"エイト",relaxed:"リラックスト",fun:"ファン",tired:"タイアード",birthday:"バースデー",party:"パーティー",hi:"ハイ",how:"ハウ",you:"ユー",mr:"ミスター",ms:"ミズ",mrs:"ミセス",zoo:"ズー",teranishi:"テラニシ",there:"ゼア",shopping:"ショッピング",for:"フォー",friend:"フレンド",lot:"ロット",of:"オブ",took:"トゥック",many:"メニー",animals:"アニマルズ",was:"ワズ",exciting:"イクサイティング",tiring:"タイアリング",think:"シンク","you'll":"ユール",will:"ウィル",too:"トゥー",good:"グッド",nice:"ナイス",memory:"メモリー",bye:"バイ",see:"シー",soon:"スーン",thank:"サンク",reading:"リーディング",aquarium:"アクアリウム",park:"パーク",beach:"ビーチ",trip:"トリップ",festival:"フェスティバル","friend's":"フレンズ",house:"ハウス",watched:"ウォッチト",movie:"ムービー",game:"ゲーム",cooked:"クックト",dinner:"ディナー",did:"ディド",homework:"ホームワーク",studied:"スタディド",had:"ハド",test:"テスト",fireworks:"ファイアワークス",skiing:"スキーイング",songs:"ソングス",sang:"サング",games:"ゲームズ",ran:"ラン",swam:"スワム",bought:"ボート",some:"サム",things:"シングス",new:"ニュー",shoes:"シューズ",read:"リード",book:"ブック",helped:"ヘルプト",interesting:"インタレスティング",happy:"ハッピー",sad:"サッド",boring:"ボーリング",difficult:"ディフィカルト",easy:"イージー",busy:"ビジー",beautiful:"ビューティフル",be:"ビー",show:"ショー",write:"ライト",back:"バック",please:"プリーズ",care:"ケア",something:"サムシング",happened:"ハプンド",email:"イーメール",your:"ユア",about:"アバウト",us:"アス",we:"ウィー"}
     },
     spell:{               // 終了後の結果の画像で、辞書にない単語（綴りの間違いかもしれない単語）を赤く示します。false にすると、この機能は使いません
       on:true,
-      extra:"ok okay yummy yum hamster hamsters kitten kittens puppy puppies"   // 辞書にない正しい単語は、ここに足します（空白で区切る）
+      extra:"ok okay mr ms mrs hi bye teranishi"   // 辞書にない正しい単語は、ここに足します（空白で区切る）
     },
     teacherPin:""         // 先生の番号。空のままなら、label の数字から自動で決まります（課題1→1111、課題10→1010）
   };
@@ -1037,6 +1039,19 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     if(!DICT) buildDict();
     return (DICT[cat] || {})[normJa(t)] || null;
   }
+  // ぴったり一致しないとき、近い言葉（前の3文字が同じ、または一部が同じ）をさがす
+  function near(cat, q){
+    if(!DICT) buildDict();
+    var n = normJa(q), D = DICT[cat] || {}, out = [], seen = {};
+    if(n.length < 2) return out;
+    Object.keys(D).forEach(function(k){
+      var cp = 0; while(cp < k.length && cp < n.length && k.charAt(cp) === n.charAt(cp)) cp++;
+      var sc = k.indexOf(n) >= 0 ? 10 + n.length : (k.length >= 3 && n.indexOf(k) >= 0 ? 10 + k.length : (cp >= 3 ? cp : 0));
+      if(sc && !seen[D[k][1]]){ seen[D[k][1]] = 1; out.push({sc:sc, v:D[k]}); }
+    });
+    out.sort(function(a, b){ return b.sc - a.sc; });
+    return out.slice(0, 4).map(function(x){ return x.v; });
+  }
   function readOf(phrase){
     var R = (CONFIG.support && CONFIG.support.read) || {}, out = [];
     String(phrase).toLowerCase().replace(/[.,!?]/g, "").split(/\s+/).forEach(function(w){ if(w && R[w]) out.push(R[w]); });
@@ -1087,12 +1102,13 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     var C = CONFIG.support, i = Math.min(S.supStep, C.frames.length - 1), f = C.frames[i], q = (S.supOther[i] || "").trim();
     if(!q) return;
     S.supPicks++;
-    var r = lookup(f.dict, q);
+    var r = lookup(f.dict, q), nr = r ? null : near(f.dict, q);
+    if(!r && nr.length === 1){ r = nr[0]; }
     if(r){
       S.supSel[i] = {k:-1, en:r[1], ja:r[0]}; S.supOk++;
       S.supMsg[i] = {ok:1, t:r[2] ? "「" + r[1] + "」をそのまま使います。" : r[0] + " → " + r[1] + "（辞書にありました）"};
     } else {
-      S.supSel[i] = null; S.supMsg[i] = {ok:0, t:"「" + q + "」は、辞書にありません。先生に聞いてみよう。"};
+      S.supSel[i] = null; S.supMsg[i] = {ok:0, t:"「" + q + "」は、辞書にありません。" + (nr.length ? "近い言葉：" + nr.map(function(x){ return x[0]; }).join("／") + "（このまま入れてみよう）" : "先生に聞いてみよう。")};
       if(S.supUnknown.indexOf(q) < 0 && S.supUnknown.length < 10) S.supUnknown.push(q.slice(0, 20));
     }
     renderSupport();
